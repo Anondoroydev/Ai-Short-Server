@@ -14,12 +14,19 @@ import { authRouter } from './routes/auth.route.ts';
 import { projectRouter } from './routes/project.route.ts';
 import { paymentRouter } from './routes/payment.route.ts';
 
-const require = createRequire(import.meta.url);
-const helmet: () => RequestHandler = require('helmet');
+function isHelmetFactory(value: unknown): value is () => RequestHandler {
+  return typeof value === 'function';
+}
+
+const helmetFactory: unknown = createRequire(import.meta.url)('helmet');
+if (!isHelmetFactory(helmetFactory)) {
+  throw new TypeError('Helmet did not export a middleware factory');
+}
+
 const app: Application = e();
 
 app.use(cors());
-app.use(helmet());
+app.use(helmetFactory());
 app.use(cookie());
 app.use('/api/v1/payments/webhook', e.raw({ type: 'application/json' }));
 app.use(e.json());
