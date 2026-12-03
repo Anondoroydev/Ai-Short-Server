@@ -9,6 +9,7 @@ import e, {
 } from 'express';
 import * as helmet from 'helmet';
 import type { HttpError } from 'http-errors';
+import { config } from './config/index.js';
 import { logger } from './config/winstonLogger.js';
 import { authRouter } from './routes/auth.route.js';
 import { projectRouter } from './routes/project.route.js';
@@ -25,7 +26,12 @@ if (!isHelmetFactory(helmetFactory)) {
 
 const app: Application = e();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: new URL(config.FRONTEND_URL).origin,
+    credentials: true,
+  }),
+);
 app.use(helmetFactory());
 app.use(cookie());
 app.use('/api/v1/payments/webhook', e.raw({ type: 'application/json' }));
