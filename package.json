@@ -2,6 +2,9 @@
   "name": "ai-short",
   "version": "1.0.0",
   "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": "24.x"
+  },
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -10,6 +13,7 @@
     "format:fix": "npx prettier . --write",
     "eslint:fix": "npx eslint . --fix",
     "prepare": "husky",
+    "postinstall": "prisma generate",
     "p-generate": "npx prisma generate",
     "p-migrate": "npx prisma migrate dev --name dev",
     "p-studio": "npx prisma studio"
