@@ -8,7 +8,7 @@ import {
   getProjectService,
   listProjectsService,
   generateVideoService,
-} from '../services/project.service.ts';
+} from '../services/project.service.js';
 
 export async function listProjects(req: Request, res: Response) {
   try {

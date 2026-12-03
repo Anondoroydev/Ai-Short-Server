@@ -1,12 +1,12 @@
 import axios from 'axios';
 import { google } from 'googleapis';
-import { config } from '../config/index.ts';
-import { prisma } from '../lib/prisma.ts';
+import { config } from '../config/index.js';
+import { prisma } from '../lib/prisma.js';
 import {
   generateAccessToken,
   generateRefreshToken,
   hashToken,
-} from '../utils/token.ts';
+} from '../utils/token.js';
 
 type GoogleIdTokenClaims = {
   iss: string;

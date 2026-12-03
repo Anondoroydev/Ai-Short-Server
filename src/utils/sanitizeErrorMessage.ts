@@ -1,4 +1,4 @@
-import { config } from '../config/index.ts';
+import { config } from '../config/index.js';
 
 const secrets = [
   config.GOOGLE_GEMINI_API_KEY,

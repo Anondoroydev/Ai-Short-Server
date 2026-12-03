@@ -4,8 +4,8 @@ import {
   stripeWebhookController,
   listSubscriptionPlansController,
   confirmPaymentController,
-} from '../controllers/payment.controller.ts';
-import { authenticate } from '../middleware/auth.middleware.ts';
+} from '../controllers/payment.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
 
 const router: Router = e.Router();
 

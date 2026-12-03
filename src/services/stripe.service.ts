@@ -1,6 +1,6 @@
 import Stripe from 'stripe';
-import { config } from '../config/index.ts';
-import { logger } from '../config/winstonLogger.ts';
+import { config } from '../config/index.js';
+import { logger } from '../config/winstonLogger.js';
 
 export interface Plan {
   id: string;

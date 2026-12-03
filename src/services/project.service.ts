@@ -1,11 +1,11 @@
 import type { Request } from 'express';
 import createHttpError from 'http-errors';
 import { unlink } from 'node:fs/promises';
-import { logger } from '../config/winstonLogger.ts';
-import { prisma } from '../lib/prisma.ts';
-import { sanitizeErrorMessage } from '../utils/sanitizeErrorMessage.ts';
-import { generateImageWithAI, generateVideoWithAi } from './ai.service.ts';
-import { uploadImages } from './cloudinary.service.ts';
+import { logger } from '../config/winstonLogger.js';
+import { prisma } from '../lib/prisma.js';
+import { sanitizeErrorMessage } from '../utils/sanitizeErrorMessage.js';
+import { generateImageWithAI, generateVideoWithAi } from './ai.service.js';
+import { uploadImages } from './cloudinary.service.js';
 
 export async function listProjectsService(req: Request) {
   return prisma.project.findMany({

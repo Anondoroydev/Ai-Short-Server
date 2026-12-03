@@ -1,5 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { config } from '../config/index.ts';
+import { config } from '../config/index.js';
 
 cloudinary.config({
   cloud_name: config.CLOUDINARY_CLOUD_NAME,

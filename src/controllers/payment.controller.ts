@@ -1,15 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import type { Request, Response } from 'express';
 import type Stripe from 'stripe';
-import { prisma } from '../lib/prisma.ts';
-import { logger } from '../config/winstonLogger.ts';
+import { prisma } from '../lib/prisma.js';
+import { logger } from '../config/winstonLogger.js';
 import {
   constructStripeWebhookEvent,
   createStripeCheckoutSession,
   retrieveStripeCheckoutSession,
   SUBSCRIPTION_PLANS,
-} from '../services/stripe.service.ts';
-import type { Prisma } from '../../generated/prisma/client.ts';
+} from '../services/stripe.service.js';
+import type { Prisma } from '../../generated/prisma/client.js';
 
 export async function initiatePaymentController(req: Request, res: Response) {
   try {

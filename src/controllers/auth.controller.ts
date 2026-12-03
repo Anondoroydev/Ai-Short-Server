@@ -1,16 +1,16 @@
 import type { Request, Response } from 'express';
-import { config } from '../config/index.ts';
-import { logger } from '../config/winstonLogger.ts';
-import { prisma } from '../lib/prisma.ts';
+import { config } from '../config/index.js';
+import { logger } from '../config/winstonLogger.js';
+import { prisma } from '../lib/prisma.js';
 import {
   loginCallbackService,
   loginService,
   logoutService,
-} from '../services/auth.service.ts';
+} from '../services/auth.service.js';
 import {
   clearRefreshTokenCookie,
   setRefreshTokenCookie,
-} from '../utils/cookies.ts';
+} from '../utils/cookies.js';
 
 async function loginController(req: Request, res: Response) {
   const url = await loginService();

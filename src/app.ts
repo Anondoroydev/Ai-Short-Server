@@ -9,10 +9,10 @@ import e, {
   type Response,
 } from 'express';
 import type { HttpError } from 'http-errors';
-import { logger } from './config/winstonLogger.ts';
-import { authRouter } from './routes/auth.route.ts';
-import { projectRouter } from './routes/project.route.ts';
-import { paymentRouter } from './routes/payment.route.ts';
+import { logger } from './config/winstonLogger.js';
+import { authRouter } from './routes/auth.route.js';
+import { projectRouter } from './routes/project.route.js';
+import { paymentRouter } from './routes/payment.route.js';
 
 function isHelmetFactory(value: unknown): value is () => RequestHandler {
   return typeof value === 'function';

@@ -1,8 +1,8 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { readFile } from 'node:fs/promises';
-import { config } from '../config/index.ts';
-import { logger } from '../config/winstonLogger.ts';
-import { sanitizeErrorMessage } from '../utils/sanitizeErrorMessage.ts';
+import { config } from '../config/index.js';
+import { logger } from '../config/winstonLogger.js';
+import { sanitizeErrorMessage } from '../utils/sanitizeErrorMessage.js';
 import axios from 'axios';
 
 const outputDimensions: Record<string, { width: number; height: number }> = {
