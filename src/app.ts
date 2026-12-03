@@ -1,17 +1,21 @@
+import { createRequire } from 'node:module';
 import cookie from 'cookie-parser';
 import cors from 'cors';
 import e, {
   type Application,
   type NextFunction,
   type Request,
+  type RequestHandler,
   type Response,
 } from 'express';
-import helmet from 'helmet';
 import type { HttpError } from 'http-errors';
 import { logger } from './config/winstonLogger.ts';
 import { authRouter } from './routes/auth.route.ts';
 import { projectRouter } from './routes/project.route.ts';
 import { paymentRouter } from './routes/payment.route.ts';
+
+const require = createRequire(import.meta.url);
+const helmet: () => RequestHandler = require('helmet');
 const app: Application = e();
 
 app.use(cors());
