@@ -6,7 +6,7 @@ import e, {
   type Request,
   type Response,
 } from 'express';
-import helmet from 'helmet';
+import * as helmet from 'helmet';
 import type { HttpError } from 'http-errors';
 import { logger } from './config/winstonLogger.js';
 import { authRouter } from './routes/auth.route.js';
@@ -16,7 +16,7 @@ import { paymentRouter } from './routes/payment.route.js';
 const app: Application = e();
 
 app.use(cors());
-app.use(helmet());
+app.use(helmet.default());
 app.use(cookie());
 app.use('/api/v1/payments/webhook', e.raw({ type: 'application/json' }));
 app.use(e.json());
