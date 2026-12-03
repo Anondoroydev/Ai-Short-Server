@@ -1,7 +1,7 @@
 import z from 'zod';
 
 export const envSchema = z.object({
-  PORT: z.coerce.number().min(1000),
+  PORT: z.coerce.number().min(1000).default(8000),
   APP_URL: z.string().optional(),
   FRONTEND_URL: z.url(),
   NODE_ENV: z

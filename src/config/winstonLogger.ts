@@ -43,21 +43,7 @@ const myFormat = combine(
     : printf((info) => `${info.timestamp} ${info.level}: ${info.message}`),
 );
 const myTransports = isProd
-  ? [
-      new transports.File({
-        filename: './logs/error.log',
-        level: 'error',
-      }),
-      new transports.File({
-        filename: './logs/warn.log',
-        level: 'warn',
-      }),
-      new transports.File({
-        filename: './logs/info.log',
-        level: 'info',
-      }),
-      new Sentry(options),
-    ]
+  ? [new transports.Console(), ...(config.DSN ? [new Sentry(options)] : [])]
   : [new transports.Console()];
 
 export const logger = createLogger({
