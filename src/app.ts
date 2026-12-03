@@ -1,38 +1,33 @@
-import express, {
+import cookie from 'cookie-parser';
+import cors from 'cors';
+import e, {
   type Application,
   type NextFunction,
   type Request,
   type Response,
 } from 'express';
 import helmet from 'helmet';
-import cors from 'cors';
-import { authRouter } from './router/auth.routes.js';
-import createHttpError, { type HttpError } from 'http-errors';
+import type { HttpError } from 'http-errors';
 import { logger } from './config/winstonLogger.ts';
-import * as Sentry from '@sentry/node';
+import { authRouter } from './routes/auth.route.ts';
+import { projectRouter } from './routes/project.route.ts';
+import { paymentRouter } from './routes/payment.route.ts';
+const app: Application = e();
 
-const app: Application = express();
 app.use(cors());
 app.use(helmet());
-app.use(express.json());
-
-// app.get('/', (req: Request, res: Response) => {
-//   res.send('Hello World!');
-// });
+app.use(cookie());
+app.use('/api/v1/payments/webhook', e.raw({ type: 'application/json' }));
+app.use(e.json());
+app.use(e.urlencoded({ extended: true }));
 
 app.use('/api/v1', authRouter);
+app.use('/api/v1', projectRouter);
+app.use('/api/v1', paymentRouter);
 
-app.get('/logger', (_, res) => {
-  logger.info('Hello World!');
-  logger.warn('Hello World!');
-  logger.error('Hello World!');
-  logger.debug('Hello World!');
-  res.send('Logs generated in terminal');
-});
 app.get('/debug-sentry', function mainHandler() {
   throw logger.error('This is an error log 2');
 });
-Sentry.setupExpressErrorHandler(app);
 
 app.use(function (
   err: HttpError,
@@ -40,6 +35,13 @@ app.use(function (
   res: Response,
   next: NextFunction,
 ) {
-  return next(createHttpError(500, err.message));
+  void next;
+  logger.error(err.message || err);
+  const statusCode = err.status || err.statusCode || 500;
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || 'Internal Server Error',
+  });
 });
+
 export { app };

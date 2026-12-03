@@ -1,0 +1,257 @@
+{
+  "info": {
+    "_postman_id": "787c53d1-93c3-4d43-9828-593630f9a27e",
+    "name": "AI-Short API Collection",
+    "description": "Full collection for AI-Short project containing Authentication, Project Generation, and Payment endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Google Login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/google/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "google", "login"]
+            },
+            "description": "Redirects to Google OAuth page for signing in."
+          },
+          "response": []
+        },
+        {
+          "name": "Google Callback",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/google/callback?code=example_oauth_code",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "google", "callback"],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "example_oauth_code"
+                }
+              ]
+            },
+            "description": "Callback endpoint for Google OAuth redirection. Expects a 'code' query parameter."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "logout"]
+            },
+            "description": "Clears login tokens and logs the user out."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project (Generate Image)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "productImage",
+                  "type": "file",
+                  "src": [],
+                  "description": "Product Image file"
+                },
+                {
+                  "key": "modelImage",
+                  "type": "file",
+                  "src": [],
+                  "description": "Model Image file"
+                },
+                {
+                  "key": "projectName",
+                  "value": "My Cool Project",
+                  "type": "text"
+                },
+                {
+                  "key": "productName",
+                  "value": "Luxury Watch",
+                  "type": "text"
+                },
+                {
+                  "key": "productDescription",
+                  "value": "A sleek black watch on a clean modern background",
+                  "type": "text"
+                },
+                {
+                  "key": "userPrompt",
+                  "value": "Generate a professional e-commerce product mockup",
+                  "type": "text"
+                },
+                {
+                  "key": "aspectRatio",
+                  "value": "9:16",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/projects",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "projects"]
+            },
+            "description": "Creates a project by uploading a product image and model image, and generating a combined image with Gemini AI. Deducts 5 credits."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Video",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{project_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/generate-video",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "generate-video"]
+            },
+            "description": "Generates a video from the generated image of the specified project. Deducts 10 credits."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments (Stripe)",
+      "description": "Stripe webhooks are signature-verified at POST /api/v1/payments/webhook. For local testing, forward events with Stripe CLI and set STRIPE_WEBHOOK_SECRET to the CLI-provided signing secret.",
+      "item": [
+        {
+          "name": "List Subscription Plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/payments/plans",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "payments", "plans"]
+            },
+            "description": "Lists available subscription plans."
+          },
+          "response": []
+        },
+        {
+          "name": "Initiate Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": \"PRO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/payments/initiate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "payments", "initiate"]
+            },
+            "description": "Creates a Stripe Checkout session for a subscription plan (STARTER, PRO, ENTERPRISE). Open the returned redirectUrl to complete payment."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "your_bearer_token_here",
+      "type": "string"
+    },
+    {
+      "key": "project_id",
+      "value": "your_generated_project_id",
+      "type": "string"
+    },
+    {
+      "key": "tran_id",
+      "value": "TXN-1716155600000",
+      "type": "string"
+    },
+    {
+      "key": "val_id",
+      "value": "260519230000abcde",
+      "type": "string"
+    }
+  ]
+}
