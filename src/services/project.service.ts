@@ -1,6 +1,5 @@
 import type { Request } from 'express';
 import createHttpError from 'http-errors';
-import { unlink } from 'node:fs/promises';
 import { logger } from '../config/winstonLogger.js';
 import { prisma } from '../lib/prisma.js';
 import { sanitizeErrorMessage } from '../utils/sanitizeErrorMessage.js';
@@ -59,8 +58,8 @@ export async function createProjectService(req: Request) {
   try {
     // upload images
     const [productUpload, modelUpload] = await uploadImages([
-      productImage.path,
-      modelImage.path,
+      productImage,
+      modelImage,
     ]);
 
     // create project record
@@ -82,9 +81,6 @@ export async function createProjectService(req: Request) {
       req.body,
     );
 
-    unlink(productImage.path);
-    unlink(modelImage.path);
-
     // update project with result
     return await prisma.project.update({
       where: { id: project.id },
@@ -100,8 +96,6 @@ export async function createProjectService(req: Request) {
 
     // Log the error for your own debugging
     logger.error(`Generation failed, credits refunded: ${message}`);
-    unlink(productImage.path);
-    unlink(modelImage.path);
     throw new Error(
       'Image generation failed. Your credits have been refunded. Please try again later.',
       { cause: error },

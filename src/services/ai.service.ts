@@ -1,5 +1,4 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { readFile } from 'node:fs/promises';
 import { config } from '../config/index.js';
 import { logger } from '../config/winstonLogger.js';
 import { sanitizeErrorMessage } from '../utils/sanitizeErrorMessage.js';
@@ -23,10 +22,8 @@ export async function generateImageWithAI(
       throw new Error(`Unsupported image aspect ratio: ${body.aspectRatio}`);
     }
 
-    const [modelBuffer, productBuffer] = await Promise.all([
-      readFile(modelImage.path),
-      readFile(productImage.path),
-    ]);
+    const modelBuffer = modelImage.buffer;
+    const productBuffer = productImage.buffer;
     const formData = new FormData();
     formData.append(
       'prompt',
