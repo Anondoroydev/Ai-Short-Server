@@ -32,6 +32,10 @@ app.use('/api/v1/payments/webhook', e.raw({ type: 'application/json' }));
 app.use(e.json());
 app.use(e.urlencoded({ extended: true }));
 
+app.get('/', (_req, res) => {
+  res.type('text/plain').send('Backend server is running');
+});
+
 app.use('/api/v1', authRouter);
 app.use('/api/v1', projectRouter);
 app.use('/api/v1', paymentRouter);
