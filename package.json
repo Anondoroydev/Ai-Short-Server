@@ -1,6 +1,7 @@
 {
   "name": "ai-short",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.9.1",
   "description": "",
   "main": "index.js",
   "scripts": {
