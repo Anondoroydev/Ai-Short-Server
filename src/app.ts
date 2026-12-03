@@ -60,3 +60,4 @@ app.use(function (
 });
 
 export { app };
+export default app;
