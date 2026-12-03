@@ -6,7 +6,7 @@ import e, {
   type Request,
   type Response,
 } from 'express';
-import helmet from 'helmet';
+import { default as helmet } from 'helmet';
 import type { HttpError } from 'http-errors';
 import { logger } from './config/winstonLogger.ts';
 import { authRouter } from './routes/auth.route.ts';
