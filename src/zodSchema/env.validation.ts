@@ -2,8 +2,9 @@ import z from 'zod';
 
 export const envSchema = z.object({
   PORT: z.coerce.number().min(1000).default(8000),
-  APP_URL: z.string().optional(),
+  APP_URL: z.union([z.url(), z.literal('')]).optional(),
   FRONTEND_URL: z.url(),
+  GOOGLE_REDIRECT_URL: z.union([z.url(), z.literal('')]).optional(),
   NODE_ENV: z
     .union([z.literal('development'), z.literal('production')])
     .default('development'),
@@ -16,7 +17,6 @@ export const envSchema = z.object({
     .string()
     .min(1)
     .regex(/^GOCSPX-.+$/),
-  GOOGLE_REDIRECT_URL: z.url(),
   JWT_SECRET: z.string(),
   DSN: z.string(),
   CLOUDINARY_CLOUD_NAME: z.string(),
